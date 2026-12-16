@@ -11,6 +11,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -23,6 +25,11 @@ jobs:
 
       - name: Install dev dependencies
         run: npm ci
+
+      - name: Check version sync (tag must match)
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: node scripts/check-version-sync.mjs --tag "$RELEASE_TAG"
 
       - name: Typecheck, build & test
         run: |
@@ -38,7 +45,7 @@ jobs:
           generate_release_notes: true
 
       - name: Publish to npm (if NPM_TOKEN is configured)
-        if: ${{ secrets.NPM_TOKEN != '' }}
+        if: env.HAS_NPM_TOKEN == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --access public
