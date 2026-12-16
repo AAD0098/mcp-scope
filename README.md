@@ -59,7 +59,7 @@ npm install -D @ha282504/mcp-scope
 ## Example Output
 
 ```text
-mcp-scope v0.7.1  |  my-mcp-server@1.2.0
+mcp-scope v0.7.2  |  my-mcp-server@1.2.0
 ------------------------------------------------------------------------
   Health Score : 94/100 (Grade A)    Duration: 112ms
   Capabilities : 6 tools, 2 resources, 1 prompts
@@ -210,7 +210,7 @@ Add `mcp-scope` as an MCP server (`io.github.TopiTAP/mcp-scope` in `server.json`
   "mcpServers": {
     "mcp-scope": {
       "command": "npx",
-      "args": ["-y", "@ha282504/mcp-scope@0.7.1", "mcp"]
+      "args": ["-y", "@ha282504/mcp-scope@0.7.2", "mcp"]
     }
   }
 }
@@ -261,7 +261,7 @@ steps:
       node-version: 22
 
   - name: Audit MCP server with mcp-scope
-    uses: TopiTAP/mcp-scope@v0.7.1
+    uses: TopiTAP/mcp-scope@v0.7.2
     with:
       mode: inspect
       command: node ./dist/server.js
