@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Reject unsupported CLI output formats with exit code 2 before reading input or probing servers. The help text lists the formats available to each command.
+
 ## [0.9.0] - 2026-12-20
 
 ### Added
