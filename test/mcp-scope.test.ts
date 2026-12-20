@@ -32,6 +32,7 @@ import {
   lintToolSchemas,
   loadRulesetConfig,
   loadBaseline,
+  loadManifestSnapshot,
   profileTokens,
   runDoctor,
   scanManifestFile,
@@ -348,6 +349,56 @@ describe('stdio MCP client & live inspection', () => {
 });
 
 describe('offline manifest scanner & config auditor', () => {
+  it('rejects malformed manifest collections and entries instead of reporting a clean scan', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'mcp-scope-invalid-manifest-'));
+    const file = join(directory, 'manifest.json');
+    try {
+      for (const field of ['tools', 'resources', 'prompts']) {
+        for (const value of [null, 'wrong', {}, 4]) {
+          writeFileSync(file, JSON.stringify({ [field]: value }));
+          assert.throws(() => scanManifestFile(file), (err: unknown) => {
+            assert.ok(err instanceof Error);
+            assert.ok(err.message.includes(file));
+            assert.ok(err.message.includes(`${field} must be an array`));
+            return true;
+          });
+        }
+        for (const value of [null, 42, 'wrong', []]) {
+          writeFileSync(file, JSON.stringify({ [field]: [{}, value] }));
+          assert.throws(() => scanManifestFile(file), new RegExp(`${field}\\[1\\] must be an object`));
+        }
+      }
+      writeFileSync(file, JSON.stringify([{}, null]));
+      assert.throws(() => scanManifestFile(file), /tools\[1\] must be an object/);
+
+      for (const valid of [[], { tools: [] }, { tools: [], resources: [], prompts: [] }]) {
+        writeFileSync(file, JSON.stringify(valid));
+        assert.equal(scanManifestFile(file).tokens.totalTokens, 0);
+      }
+      const tool = { name: 'test', inputSchema: { type: 'object' } };
+      for (const valid of [[tool], { tools: [tool] }]) {
+        writeFileSync(file, JSON.stringify(valid));
+        assert.deepEqual(loadManifestSnapshot(file).tools, [tool]);
+      }
+
+      writeFileSync(file, JSON.stringify({ tools: 'wrong' }));
+      const result = (() => {
+        try {
+          execFileSync(process.execPath, [CLI_ENTRY, 'scan', file, '--no-config'], { encoding: 'utf8', stdio: 'pipe' });
+          return { status: 0, stderr: '' };
+        } catch (error) {
+          const failure = error as { status: number; stderr: string };
+          return { status: failure.status, stderr: String(failure.stderr) };
+        }
+      })();
+      assert.equal(result.status, 2);
+      assert.ok(result.stderr.includes(file));
+      assert.ok(result.stderr.includes('tools must be an array'));
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   it('scans a valid offline manifest cleanly', () => {
     const report = scanManifestFile(SAMPLE_MANIFEST, { failOn: 'medium' });
     assert.equal(report.serverInfo?.name, 'offline-manifest-server');
