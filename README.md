@@ -17,6 +17,17 @@
 - **Audit MCP Client Configs** — scan `claude_desktop_config.json`, `.mcp.json`, Cursor, VS Code, Windsurf, and Gemini CLI configs for hardcoded API keys, unpinned `npx` packages, and shell wrappers.
 - **Gate CI Pipelines** — output terminal tables, JSON, GitHub PR Markdown, or **SARIF 2.1.0** (for GitHub Code Scanning) with `--max-tokens` and `--fail-on` exit codes.
 
+## Baselines and drift
+
+Create a versioned baseline from a manifest, then compare future manifests to detect tool additions/removals, description or schema changes, and token growth:
+
+```sh
+mcp-scope baseline tools.json -o baseline.json
+mcp-scope diff --baseline baseline.json current-tools.json --fail-on medium
+```
+
+The baseline drift command supports terminal, JSON, and Markdown output via `-f`/`--format`, and `--max-token-increase` for token-growth limits. Legacy manifest comparison remains available with `mcp-scope diff before.json after.json`.
+
 ---
 
 ## Why `mcp-scope`?
@@ -86,7 +97,7 @@ npm install -D @ha282504/mcp-scope
 ## Example Output
 
 ```text
-mcp-scope v0.8.0  |  my-mcp-server@1.2.0
+mcp-scope v0.9.0  |  my-mcp-server@1.2.0
 ------------------------------------------------------------------------
   Health Score : 94/100 (Grade A)    Duration: 112ms
   Capabilities : 6 tools, 2 resources, 1 prompts
@@ -237,7 +248,7 @@ Add `mcp-scope` as an MCP server (`io.github.TopiTAP/mcp-scope` in `server.json`
   "mcpServers": {
     "mcp-scope": {
       "command": "npx",
-      "args": ["-y", "@ha282504/mcp-scope@0.8.0", "mcp"]
+      "args": ["-y", "@ha282504/mcp-scope@0.9.0", "mcp"]
     }
   }
 }
@@ -288,7 +299,7 @@ steps:
       node-version: 22
 
   - name: Audit MCP server with mcp-scope
-    uses: TopiTAP/mcp-scope@v0.8.0
+    uses: TopiTAP/mcp-scope@v0.9.0
     with:
       mode: inspect
       command: node ./dist/server.js
@@ -320,6 +331,7 @@ steps:
 - [x] `v0.6.0` — `mcp-scope doctor` environment & multi-config health check + `server.json` Official MCP Registry manifest
 - [x] `v0.7.0` — `mcp-scope fix` & `doctor --fix` auto-remediation, `run_mcp_doctor` MCP tool, and automated GitHub Release workflow
 - [x] `v0.8.0` — MCP Registry auto-publish in the release workflow, Windsurf + Gemini CLI config discovery, and macOS CI
+- [x] `v0.9.0` — Baseline/drift (rug-pull) detection: `baseline` snapshots + `diff --baseline` DRIFT rules, richer MCP tool descriptions
 
 ## Try it on Glama
 

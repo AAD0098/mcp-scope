@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-20
+
 ### Added
+- Added manifest baselines and drift checks with token budgets and CI-friendly reports.
 - Listing-prep files for Glama and Smithery: `glama.json`, a multi-stage `Dockerfile` with `.dockerignore`, and `scripts/build-smithery-bundle.mjs` to scaffold a Smithery MCPB bundle directory.
 - Issue template configuration (`.github/ISSUE_TEMPLATE/config.yml`) disabling blank issues and linking to GitHub Discussions.
 
