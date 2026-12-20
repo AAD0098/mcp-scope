@@ -86,6 +86,10 @@ When you connect 4–6 MCP servers to Claude Code, Claude Desktop, or Cursor, th
 
 ---
 
+## Worked Example
+
+See [docs/worked-example.md](docs/worked-example.md) for a reproducible walkthrough auditing the public `@modelcontextprotocol/server-filesystem` server with real output, how to interpret each section, and how to remediate the top finding (`TOK-002`).
+
 ## Quick Start
 
 ```bash
