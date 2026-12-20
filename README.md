@@ -6,6 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
+[![TopiTAP/mcp-scope MCP server](https://glama.ai/mcp/servers/TopiTAP/mcp-scope/badges/score.svg)](https://glama.ai/mcp/servers/TopiTAP/mcp-scope)
 
 **X-ray vision for Model Context Protocol (MCP) servers.**
 
@@ -293,6 +294,10 @@ steps:
 - [x] `v0.6.0` — `mcp-scope doctor` environment & multi-config health check + `server.json` Official MCP Registry manifest
 - [x] `v0.7.0` — `mcp-scope fix` & `doctor --fix` auto-remediation, `run_mcp_doctor` MCP tool, and automated GitHub Release workflow
 - [x] `v0.8.0` — MCP Registry auto-publish in the release workflow, Windsurf + Gemini CLI config discovery, and macOS CI
+
+## Try it on Glama
+
+mcp-scope is listed on [Glama](https://glama.ai/mcp/servers/TopiTAP/mcp-scope) — browse its tools, check its quality score, and test the server online using [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
 
 ## License
 
