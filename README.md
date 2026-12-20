@@ -27,6 +27,32 @@ When you connect 4–6 MCP servers to Claude Code, Claude Desktop, or Cursor, th
 
 ---
 
+## How it compares
+
+`mcp-scope` complements existing workflows rather than replacing them. No single tool covers token budgets, MCP-specific schema checks, and tool-poisoning detection in one offline-friendly pass.
+
+| Approach | Strengths | Gaps `mcp-scope` fills |
+| --- | --- | --- |
+| Manual review | Deep context on your own server | Misses hidden Unicode, prompt-injection patterns, and per-turn token math; slow and inconsistent |
+| Generic linters | Broad code/Schema style checks | Unaware of MCP annotations, `tools/list` payloads, client configs, or context token budgets |
+| `mcp-scope` | Zero-dependency audit of live servers, manifests, and configs with token profiling, security rules, and CI-ready SARIF/HTML/Markdown reports | Static heuristics, not a runtime sandbox — still review findings in context |
+
+---
+
+## Which command when?
+
+| I want to… | Command |
+| --- | --- |
+| Profile a live local (stdio) or remote server | `mcp-scope inspect` |
+| Audit an exported `tools/list` manifest offline | `mcp-scope scan` |
+| Check one MCP client config file | `mcp-scope audit-config` |
+| Run an environment + all local configs health check | `mcp-scope doctor` |
+| Compare two manifests for token/schema/finding changes | `mcp-scope diff` |
+| Auto-fix config secrets, unpinned `npx`, or `http://` | `mcp-scope fix` |
+| See every built-in rule ID | `mcp-scope rules` |
+
+---
+
 ## Quick Start
 
 ```bash

@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Listing-prep files for Glama and Smithery: `glama.json`, a multi-stage `Dockerfile` with `.dockerignore`, and `scripts/build-smithery-bundle.mjs` to scaffold a Smithery MCPB bundle directory.
+- Issue template configuration (`.github/ISSUE_TEMPLATE/config.yml`) disabling blank issues and linking to GitHub Discussions.
+
+### Changed
+- Enriched all built-in MCP server tool descriptions and parameter docs for clarity (purpose, sibling-tool guidance, return format, side-effect notes, examples) and added human-readable tool titles; no behavior changes.
+- Expanded docs: README "How it compares" table and "Which command when?" quick picker, plus CONTRIBUTING good-first-issue guidance, rule-authoring steps, and local gates.
 
 ## [0.8.0] - 2026-12-17
 
