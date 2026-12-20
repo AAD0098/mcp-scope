@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `SCHEMA-011` flags empty enums, duplicate choices, and defaults outside the enum on top-level tool parameters.
+
 ## [0.9.0] - 2026-12-20
 
 ### Added
