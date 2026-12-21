@@ -9,6 +9,8 @@
 [![TopiTAP/mcp-scope MCP server](https://glama.ai/mcp/servers/TopiTAP/mcp-scope/badges/score.svg)](https://glama.ai/mcp/servers/TopiTAP/mcp-scope)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/topitap/mcp-scope)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-topitap-mcp-scope-bce4c58b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-topitap-mcp-scope-bce4c58b)
+
 **X-ray vision for Model Context Protocol (MCP) servers.**
 
 Audit any MCP server in one command: how many context tokens it burns every turn, whether its tool schemas are sound, and whether its tool descriptions hide prompt-injection payloads — before you install it or ship it.
