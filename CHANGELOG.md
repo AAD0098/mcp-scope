@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Reject malformed manifest collections and entries instead of scanning them as an empty server.
+
 ## [0.9.0] - 2026-12-20
 
 ### Added
