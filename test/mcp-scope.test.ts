@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFile, execFileSync } from 'node:child_process';
+import { execFile, execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -417,6 +417,49 @@ describe('offline manifest scanner & config auditor', () => {
     assert.ok(ids.has('CFG-002'), 'Expected CFG-002 unpinned npx');
     assert.ok(ids.has('CFG-003'), 'Expected CFG-003 shell wrapper');
     assert.ok(ids.has('CFG-005'), 'Expected CFG-005 plaintext http');
+  });
+});
+
+describe('CLI output formats', () => {
+  it('rejects unsupported formats before reading files or starting probes', () => {
+    const cases = [
+      ['rules', '--format', 'sarif'],
+      ['diff', 'missing.json', 'other.json', '-f', 'sarif'],
+      ['diff', '--baseline', 'missing.json', 'current.json', '--format', 'html'],
+      ['diff', '--baseline', 'missing.json', 'current.json', '--format', 'sarif'],
+      ['doctor', '--format', 'sarif', '--rules-config', 'missing.json'],
+      ['fix', 'missing.json', '--format', 'html'],
+      ['fix', 'missing.json', '--format', 'sarif'],
+    ];
+    for (const args of cases) {
+      const result = spawnSync(process.execPath, [CLI_ENTRY, ...args], { encoding: 'utf8' });
+      assert.equal(result.status, 2, args.join(' '));
+      assert.equal(result.stdout, '');
+      assert.ok(result.stderr.includes(args[0]!));
+      const flag = args.findIndex(arg => arg === '-f' || arg === '--format');
+      assert.ok(result.stderr.includes(`"${args[flag + 1]}"`));
+      assert.match(result.stderr, /terminal, json, markdown/);
+    }
+  });
+
+  it('checks explicit formats even before the command and preserves help', () => {
+    for (const command of ['baseline', 'init', 'mcp']) {
+      const args = [CLI_ENTRY, '-f', 'html', command];
+      const result = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 5000 });
+      assert.equal(result.status, 2);
+      assert.match(result.stderr, /Unsupported --format "html"/);
+      const help = execFileSync(process.execPath, [...args, '--help'], { encoding: 'utf8' });
+      assert.match(help, /fix, diff --baseline: terminal \| json \| markdown/);
+    }
+  });
+
+  it('still renders HTML for rules and ordinary diffs', () => {
+    for (const args of [['rules'], ['diff', SAMPLE_MANIFEST, SAMPLE_MANIFEST]]) {
+      const html = execFileSync(process.execPath, [CLI_ENTRY, ...args, '--format', 'html'], {
+        encoding: 'utf8',
+      });
+      assert.match(html, /<html/i);
+    }
   });
 });
 
