@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - `SCHEMA-011` flags empty enums, duplicate choices, and defaults outside the enum on top-level tool parameters.
+- `CFG-002` checks `uvx` and `bunx` package versions and reports manual pinning instructions in `fix`.
 
 ### Fixed
 - Reject malformed manifest collections and entries instead of scanning them as an empty server.
