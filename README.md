@@ -246,6 +246,7 @@ Run `mcp-scope init` to generate a starter `mcp-scope.config.json` for rule seve
 | `SCHEMA-008` | LOW | Missing MCP safety annotations (`readOnlyHint` / `destructiveHint`) |
 | `SCHEMA-009` | HIGH | Contradictory annotations (`readOnlyHint: true` and `destructiveHint: true`) |
 | `SCHEMA-010` | HIGH | Duplicate tool name registered on the same server |
+| `SCHEMA-011` | MEDIUM | Empty or duplicate top-level parameter `enum` values, or a default outside the enum |
 
 ### Context Token Budgets (`TOK`)
 | Rule | Severity | Description |

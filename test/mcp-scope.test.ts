@@ -198,6 +198,46 @@ describe('schema linter', () => {
     assert.equal(findings.length, 0);
   });
 
+  it('reports empty enums, duplicate choices and excluded defaults per parameter', () => {
+    const findings = lintToolSchemas([{
+      name: 'get_thing',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          mode: { enum: ['fast', 'fast'], default: 'slow' },
+          level: { enum: [] },
+          enabled: { enum: [true], default: false },
+          option: { enum: [{ a: 1, b: 2 }, { b: 2, a: 1 }] },
+        },
+      },
+    }]).filter(f => f.ruleId === 'SCHEMA-011');
+
+    assert.deepEqual(findings.map(f => f.target).sort(), [
+      'tool:get_thing.enabled', 'tool:get_thing.level', 'tool:get_thing.mode',
+      'tool:get_thing.mode', 'tool:get_thing.option',
+    ]);
+    assert.ok(findings.some(f => f.target.endsWith('.mode') && /duplicate/i.test(f.message)));
+    assert.ok(findings.some(f => f.target.endsWith('.mode') && /default/i.test(f.message)));
+  });
+
+  it('accepts matching JSON defaults and ignores absent or nested enums', () => {
+    const findings = lintToolSchemas([{
+      name: 'get_thing',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          mode: { enum: ['fast', 'slow'], default: 'slow' },
+          mixed: { enum: [0, '0', null, false], default: null },
+          options: { enum: [[1, 2], [2, 1]], default: [1, 2] },
+          config: { enum: [{ a: 1, b: 2 }], default: { b: 2, a: 1 } },
+          limit: { default: 0 },
+          nested: { type: 'object', properties: { inner: { enum: [] } } },
+        },
+      },
+    }]);
+    assert.ok(!findings.some(f => f.ruleId === 'SCHEMA-011'));
+  });
+
   it('detects invalid names, missing required properties, contradictory annotations, deep nesting, and duplicates', () => {
     const tools: McpTool[] = [
       {
